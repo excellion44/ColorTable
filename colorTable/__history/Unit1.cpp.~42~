@@ -15,7 +15,6 @@
 #include <Windows.h> // ƒл¤ работы с Windows API
 //---------------------------------------------------------------------------
 #pragma package(smart_init)
-#pragma link "trayicon"
 #pragma resource "*.dfm"
 TForm1 *Form1;
 String mode,hue,bright;
@@ -392,6 +391,7 @@ void __fastcall TForm1::ComboBox2Change(TObject *Sender)
 
 void __fastcall TForm1::FormCreate(TObject *Sender)
 {
+
 		ComboBox1->Clear(); // Очищаем ComboBox перед заполнением
 
 			TRegistry *registry = new TRegistry();
@@ -493,6 +493,7 @@ void __fastcall TForm1::FormCreate(TObject *Sender)
 
 
 
+
 }
 //---------------------------------------------------------------------------
 
@@ -525,4 +526,40 @@ void __fastcall TForm1::TrackBar2Change(TObject *Sender)
 //---------------------------------------------------------------------------
 
 
+
+
+
+
+
+
+
+
+void __fastcall TForm1::N1Click(TObject *Sender)
+{
+      Application->Terminate();
+}
+//---------------------------------------------------------------------------
+
+
+void __fastcall TForm1::FormClose(TObject *Sender, TCloseAction &Action)
+{
+    Action = caNone;              // Отменяем закрытие
+    this->Hide();                 // Скрываем окно
+}
+//---------------------------------------------------------------------------
+
+void __fastcall TForm1::CTrayIcon1Click(TObject *Sender)
+{
+	this->Show();
+}
+//---------------------------------------------------------------------------
+
+
+
+void __fastcall TForm1::Timer1Timer(TObject *Sender)
+{
+		this->Hide();                  // Скрываем главное окно
+        Timer1->Enabled = false;
+}
+//---------------------------------------------------------------------------
 

@@ -255,7 +255,7 @@ void __fastcall TForm1::Button1Click(TObject *Sender)
 		ini->WriteString("6","Bright",TrackBar2->Position);
 		ini->WriteString("6","Color",TrackBar1->Position);
 	}
-	if(ComboBox2->Text == "стробоскоп 9")
+	if(ComboBox2->Text == "пульсация 7")
 	{
 		ini->WriteString("7","Bright",TrackBar2->Position);
 		ini->WriteString("7","Color",TrackBar1->Position);
@@ -371,7 +371,7 @@ void __fastcall TForm1::ComboBox2Change(TObject *Sender)
 		TrackBar1->Position = StrToInt(ini->ReadString("6","Color","0"));
 		TrackBar2->Position = StrToInt(ini->ReadString("6","Bright","0"));
 	}
-	if(ComboBox2->Text == "стробоскоп 9")
+	if(ComboBox2->Text == "пульсация 7")
 	{
 		mode="7";
         TrackBar1->Visible = true;
@@ -391,6 +391,7 @@ void __fastcall TForm1::ComboBox2Change(TObject *Sender)
 
 void __fastcall TForm1::FormCreate(TObject *Sender)
 {
+
 		ComboBox1->Clear(); // Очищаем ComboBox перед заполнением
 
 			TRegistry *registry = new TRegistry();
@@ -492,6 +493,7 @@ void __fastcall TForm1::FormCreate(TObject *Sender)
 
 
 
+
 }
 //---------------------------------------------------------------------------
 
@@ -549,6 +551,15 @@ void __fastcall TForm1::FormClose(TObject *Sender, TCloseAction &Action)
 void __fastcall TForm1::CTrayIcon1Click(TObject *Sender)
 {
 	this->Show();
+}
+//---------------------------------------------------------------------------
+
+
+
+void __fastcall TForm1::Timer1Timer(TObject *Sender)
+{
+		this->Hide();                  // Скрываем главное окно
+        Timer1->Enabled = false;
 }
 //---------------------------------------------------------------------------
 

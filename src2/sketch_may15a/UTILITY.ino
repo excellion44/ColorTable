@@ -48,6 +48,7 @@ void setAll(byte red, byte green, byte blue) {
   FastLED.show();
 }
 
+
 void parseCommand(String input) {
   int modeStart = input.indexOf("MODE:");
   int colorStart = input.indexOf("COLOR:");

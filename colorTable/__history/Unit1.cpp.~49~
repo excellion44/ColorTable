@@ -15,7 +15,6 @@
 #include <Windows.h> // ƒл¤ работы с Windows API
 //---------------------------------------------------------------------------
 #pragma package(smart_init)
-#pragma link "trayicon"
 #pragma resource "*.dfm"
 TForm1 *Form1;
 String mode,hue,bright;
@@ -56,7 +55,7 @@ void __fastcall TForm1::OnApplicationMessage(TMsg &Msg, bool &Handled)
 							ComboBox2->ItemIndex = index;
 							TrackBar1->Position = StrToInt(ini->ReadString(index,"Color","0"));
 							TrackBar2->Position = StrToInt(ini->ReadString(index,"Bright","0"));
-							Label1->Caption = "MODE:"+IntToStr(ComboBox2->ItemIndex)+",COLOR:"+TrackBar1->Position+",BRIGHT:"+TrackBar2->Position+"";
+							Label1->Caption = "MODE:"+IntToStr(ComboBox2->ItemIndex)+",COLOR:"+TrackBar1->Position+",BRIGHT:"+abs(TrackBar2->Position)+"";
 						}
 
 				if(ComboBox2->ItemIndex == 2 || ComboBox2->ItemIndex == 3 || ComboBox2->ItemIndex == 4)
@@ -256,14 +255,22 @@ void __fastcall TForm1::Button1Click(TObject *Sender)
 		ini->WriteString("6","Bright",TrackBar2->Position);
 		ini->WriteString("6","Color",TrackBar1->Position);
 	}
-	if(ComboBox2->Text == "стробоскоп 9")
+	if(ComboBox2->Text == "пульсация 7")
 	{
 		ini->WriteString("7","Bright",TrackBar2->Position);
 		ini->WriteString("7","Color",TrackBar1->Position);
 	}
-	if(ComboBox2->Text == "пульсация 10")
+	if(ComboBox2->Text == "Конфети 8")
 	{
-
+		ini->WriteString("8","Bright",TrackBar2->Position);
+	}
+	if(ComboBox2->Text == "Радуга 9")
+	{
+		ini->WriteString("9","Bright",TrackBar2->Position);
+	}
+	if(ComboBox2->Text == "Огонь 10")
+	{
+		ini->WriteString("10","Bright",TrackBar2->Position);
 	}
 
 	if(RadioButton1->Checked == true)
@@ -348,13 +355,14 @@ void __fastcall TForm1::ComboBox2Change(TObject *Sender)
 		mode="3";
 		TrackBar1->Visible = false;
 		Image1->Visible = false;
-        TrackBar2->Position = StrToInt(ini->ReadString("3","Bright","0"));
+		TrackBar2->Position = StrToInt(ini->ReadString("3","Bright","0"));
 	}
 	if(ComboBox2->Text == "случайная смена цветов 4")
 	{
 		mode="4";
 		TrackBar1->Visible = false;
 		Image1->Visible = false;
+        TrackBar2->Position = StrToInt(ini->ReadString("4","Bright","0"));
 	}
 	if(ComboBox2->Text == "бегающий светодиод 5")
 	{
@@ -372,7 +380,7 @@ void __fastcall TForm1::ComboBox2Change(TObject *Sender)
 		TrackBar1->Position = StrToInt(ini->ReadString("6","Color","0"));
 		TrackBar2->Position = StrToInt(ini->ReadString("6","Bright","0"));
 	}
-	if(ComboBox2->Text == "стробоскоп 9")
+	if(ComboBox2->Text == "пульсация 7")
 	{
 		mode="7";
         TrackBar1->Visible = true;
@@ -380,8 +388,27 @@ void __fastcall TForm1::ComboBox2Change(TObject *Sender)
 		TrackBar1->Position = StrToInt(ini->ReadString("7","Color","0"));
 		TrackBar2->Position = StrToInt(ini->ReadString("7","Bright","0"));
 	}
-	if(ComboBox2->Text == "пульсация 10")
+	if(ComboBox2->Text == "Конфети 8")
 	{
+		mode="8";
+        TrackBar1->Visible = true;
+		Image1->Visible = true;
+		TrackBar1->Position = StrToInt(ini->ReadString("8","Color","0"));
+		TrackBar2->Position = StrToInt(ini->ReadString("8","Bright","0"));
+	}
+	if(ComboBox2->Text == "Радуга 9")
+	{
+		mode="9";
+		TrackBar1->Visible = false;
+		Image1->Visible = false;
+		TrackBar1->Position = StrToInt(ini->ReadString("9","Color","0"));
+		TrackBar2->Position = StrToInt(ini->ReadString("9","Bright","0"));
+	}
+	if(ComboBox2->Text == "Огонь 10")
+	{
+        TrackBar1->Visible = false;
+		Image1->Visible = false;
+		TrackBar2->Position = StrToInt(ini->ReadString("10","Bright","0"));
 		mode="10";
 	}
 
@@ -392,6 +419,7 @@ void __fastcall TForm1::ComboBox2Change(TObject *Sender)
 
 void __fastcall TForm1::FormCreate(TObject *Sender)
 {
+
 		ComboBox1->Clear(); // Очищаем ComboBox перед заполнением
 
 			TRegistry *registry = new TRegistry();
@@ -493,6 +521,7 @@ void __fastcall TForm1::FormCreate(TObject *Sender)
 
 
 
+
 }
 //---------------------------------------------------------------------------
 
@@ -531,4 +560,34 @@ void __fastcall TForm1::TrackBar2Change(TObject *Sender)
 
 
 
+
+
+void __fastcall TForm1::N1Click(TObject *Sender)
+{
+      Application->Terminate();
+}
+//---------------------------------------------------------------------------
+
+
+void __fastcall TForm1::FormClose(TObject *Sender, TCloseAction &Action)
+{
+    Action = caNone;              // Отменяем закрытие
+    this->Hide();                 // Скрываем окно
+}
+//---------------------------------------------------------------------------
+
+void __fastcall TForm1::CTrayIcon1Click(TObject *Sender)
+{
+	this->Show();
+}
+//---------------------------------------------------------------------------
+
+
+
+void __fastcall TForm1::Timer1Timer(TObject *Sender)
+{
+		this->Hide();                  // Скрываем главное окно
+        Timer1->Enabled = false;
+}
+//---------------------------------------------------------------------------
 
