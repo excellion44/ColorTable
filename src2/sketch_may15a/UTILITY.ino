@@ -49,24 +49,28 @@ void setAll(byte red, byte green, byte blue) {
 }
 
 
-void parseCommand(String input) {
+void parseCommand(String input) 
+{
   int modeStart = input.indexOf("MODE:");
   int colorStart = input.indexOf("COLOR:");
   int brightStart = input.indexOf("BRIGHT:");
   
-  if (modeStart != -1) {
+  if (modeStart != -1) 
+  {
     int modeEnd = input.indexOf(',', modeStart);
     if (modeEnd == -1) modeEnd = input.length();
     LED_MODE_VERTICAL = input.substring(modeStart + 5, modeEnd).toInt();
   }
   
-  if (colorStart != -1) {
+  if (colorStart != -1) 
+  {
     int colorEnd = input.indexOf(',', colorStart);
     if (colorEnd == -1) colorEnd = input.length();
     Color = input.substring(colorStart + 6, colorEnd).toInt();
   }
   
-  if (brightStart != -1) {
+  if (brightStart != -1)
+  {
     int brightEnd = input.indexOf(',', brightStart);
     if (brightEnd == -1) brightEnd = input.length();
     BRIGHTNESS_VERTICAL_LEGS = input.substring(brightStart + 7, brightEnd).toInt();

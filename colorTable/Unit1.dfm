@@ -2,7 +2,7 @@ object Form1: TForm1
   Left = 0
   Top = 0
   BorderStyle = bsDialog
-  Caption = 'Form1'
+  Caption = 'ColorTable (c) Excellion'
   ClientHeight = 545
   ClientWidth = 576
   Color = clBtnFace
