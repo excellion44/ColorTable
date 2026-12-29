@@ -546,7 +546,7 @@ void __fastcall TForm1::ComboBox1Change(TObject *Sender)
 
 void __fastcall TForm1::TrackBar2Change(TObject *Sender)
 {
-	Label2->Caption = TrackBar2->Position;
+	Label2->Caption = abs(TrackBar2->Position);
 	Bright =  abs(TrackBar2->Position);
 	Label1->Caption = "MODE:"+mode+",COLOR:"+color+",BRIGHT:"+Bright;
 

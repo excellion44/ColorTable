@@ -3365,7 +3365,7 @@ object Form1: TForm1
   end
   object Image1: TImage
     Left = 18
-    Top = 460
+    Top = 463
     Width = 529
     Height = 25
     Picture.Data = {
@@ -4283,7 +4283,7 @@ object Form1: TForm1
   end
   object Label2: TLabel
     Left = 518
-    Top = 100
+    Top = 101
     Width = 31
     Height = 13
     Caption = 'Label2'
